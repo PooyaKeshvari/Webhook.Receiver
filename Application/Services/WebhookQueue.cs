@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Threading.Channels;
 using Microsoft.Extensions.Options;
 using Webhook.Receiver.Application.Configuration;
@@ -30,7 +31,7 @@ public sealed class WebhookQueue
         Interlocked.Increment(ref _totalEnqueued);
     }
 
-    public async IAsyncEnumerable<WebhookEventEnvelope> ReadAllAsync(CancellationToken cancellationToken)
+    public async IAsyncEnumerable<WebhookEventEnvelope> ReadAllAsync([EnumeratorCancellation] CancellationToken cancellationToken)
     {
         await foreach (var item in _channel.Reader.ReadAllAsync(cancellationToken))
         {

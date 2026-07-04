@@ -27,7 +27,7 @@ Webhook ingestion API with signature validation, idempotency, and async processi
 
 ## Run
 ```bash
-dotnet run --project src/Webhook-Receiver/Webhook.Receiver.csproj
+dotnet run --project Webhook.Receiver.csproj
 ```
 
 ## Key Files
